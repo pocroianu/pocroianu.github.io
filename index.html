@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Geani Pocroianu — Software Engineer &amp; Game Developer</title>
+  <meta name="description" content="Personal website and project hub of Geani Pocroianu — Software Engineer and Game Developer building interactive web apps, games, and practical tools.">
+  <meta property="og:title" content="Geani Pocroianu — Software Engineer &amp; Game Developer">
+  <meta property="og:description" content="Interactive web tools, open-source projects, and engineering background of Geani Pocroianu.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pocroianu.github.io/">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-weight='700' font-size='28' fill='%2358a6ff'%3EGP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved || (prefersLight ? "light" : "dark");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">GP</span>
+        <span class="brand-name">pocroianu</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/pocroianu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Software Engineer &amp; Game Developer</p>
+        <h1>Geani Pocroianu</h1>
+        <p class="lead">
+          I build interactive web applications, games, and practical tools—currently focused on
+          TypeScript, full-stack web engineering, game development, and AI-assisted systems.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore Live Tools</a>
+          <a class="btn btn-secondary" href="https://github.com/pocroianu" target="_blank" rel="noopener noreferrer">
+            GitHub Profile
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Live Web Tools</h2>
+          <p class="section-subtitle">Interactive calculators and visualizations hosted directly on GitHub Pages.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-live">Live App</span>
+              <span class="lang">TypeScript</span>
+            </div>
+            <h3>Romania Salary Calculator</h3>
+            <p>
+              Gross-to-net salary calculator for Romania with clear tax, CAS, CASS, and employer contribution breakdowns.
+            </p>
+            <div class="card-links">
+              <a class="card-link primary" href="https://pocroianu.github.io/calculator-salariu/" target="_blank" rel="noopener noreferrer">
+                Open App <span aria-hidden="true">↗</span>
+              </a>
+              <a class="card-link" href="https://github.com/pocroianu/calculator-salariu" target="_blank" rel="noopener noreferrer">
+                Source
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-live">Live App</span>
+              <span class="lang">Web</span>
+            </div>
+            <h3>Romania Pension Calculator</h3>
+            <p>
+              Public pension (Pilonul 1) estimator for Romania designed to model contributions and projected payouts.
+            </p>
+            <div class="card-links">
+              <a class="card-link primary" href="https://pocroianu.github.io/calculator-pensie/" target="_blank" rel="noopener noreferrer">
+                Open App <span aria-hidden="true">↗</span>
+              </a>
+              <a class="card-link" href="https://github.com/pocroianu/calculator-pensie" target="_blank" rel="noopener noreferrer">
+                Source
+              </a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-live">Live App</span>
+              <span class="lang">JavaScript</span>
+            </div>
+            <h3>EU Salaries: Gross to Net</h3>
+            <p>
+              Interactive data visualization comparing gross-to-net salaries and effective tax burdens across European Union countries.
+            </p>
+            <div class="card-links">
+              <a class="card-link primary" href="https://pocroianu.github.io/eu-salaries-gross-to-net/" target="_blank" rel="noopener noreferrer">
+                Open App <span aria-hidden="true">↗</span>
+              </a>
+              <a class="card-link" href="https://github.com/pocroianu/eu-salaries-gross-to-net" target="_blank" rel="noopener noreferrer">
+                Source
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="subsection">
+          <h3 class="subsection-title">Selected Open Source &amp; Experiments</h3>
+          <div class="card-grid two-col">
+            <article class="card card-compact">
+              <div class="card-top">
+                <span class="badge">Starter Template</span>
+                <span class="lang">TypeScript · Pixi.js</span>
+              </div>
+              <h4>pixi-typescript-webpack</h4>
+              <p>
+                Starter project demonstrating how to structure and bundle a 2D Pixi.js application with TypeScript and Webpack.
+              </p>
+              <div class="card-links">
+                <a class="card-link primary" href="https://github.com/pocroianu/pixi-typescript-webpack" target="_blank" rel="noopener noreferrer">
+                  View on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="card card-compact">
+              <div class="card-top">
+                <span class="badge">ML Prototype</span>
+                <span class="lang">Python · scikit-learn</span>
+              </div>
+              <h4>trading_bot</h4>
+              <p>
+                Algorithmic stock trading prototype combining technical indicators, Gradient Boosting models, and the Alpaca API.
+              </p>
+              <div class="card-links">
+                <a class="card-link primary" href="https://github.com/pocroianu/trading_bot" target="_blank" rel="noopener noreferrer">
+                  View on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Experience &amp; Education</h2>
+          <p class="section-subtitle">8+ years building games, web platforms, and developer tooling.</p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline-item">
+            <div class="timeline-period">2023 — Present</div>
+            <div class="timeline-body">
+              <h3>Game Developer</h3>
+              <p class="timeline-org">Waterford Research Romania</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-period">2021 — 2023</div>
+            <div class="timeline-body">
+              <h3>Software Engineer</h3>
+              <p class="timeline-org">Cmed Technology</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-period">2020 — 2021</div>
+            <div class="timeline-body">
+              <h3>Java Plugin Developer (Automotive)</h3>
+              <p class="timeline-org">Elektrobit</p>
+            </div>
+          </li>
+          <li class="timeline-item">
+            <div class="timeline-period">2018 — 2020</div>
+            <div class="timeline-body">
+              <h3>Game Developer</h3>
+              <p class="timeline-org">iSoftBet</p>
+            </div>
+          </li>
+          <li class="timeline-item timeline-edu">
+            <div class="timeline-period">2015 — 2019</div>
+            <div class="timeline-body">
+              <h3>B.Sc. in Computer Science</h3>
+              <p class="timeline-org">Politehnica University of Timișoara</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" class="section">
+      <div class="container about-grid">
+        <div>
+          <h2>About</h2>
+          <p>
+            I enjoy shipping practical software end-to-end—from interactive browser games and educational platforms
+            to self-hosted homelab infrastructure and developer tools.
+          </p>
+          <p>
+            Outside of engineering, you'll usually find me playing games, following football, or tinkering with
+            new frameworks and automation workflows.
+          </p>
+        </div>
+        <div>
+          <h3>Core Stack</h3>
+          <ul class="tag-list">
+            <li>TypeScript</li>
+            <li>JavaScript</li>
+            <li>React &amp; Next.js</li>
+            <li>Node.js</li>
+            <li>Python</li>
+            <li>C# / Game Dev</li>
+            <li>PostgreSQL &amp; Supabase</li>
+            <li>Linux &amp; Docker</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Geani Pocroianu</p>
+      <div class="footer-links">
+        <a href="https://github.com/pocroianu" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/pocroianu/pocroianu.github.io" target="_blank" rel="noopener noreferrer">Site Source</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        var current = document.documentElement.getAttribute("data-theme") || "dark";
+        var next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
