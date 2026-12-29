@@ -1,6 +1,6 @@
 # pocroianu.github.io
 
-Personal website and project hub for **Geani Pocroianu**, hosted on GitHub Pages at [https://pocroianu.github.io/](https://pocroianu.github.io/).
+Personal website and project hub for **Geani Pocroianu**, hosted on GitHub Pages at [https://pocroianu.net/](https://pocroianu.net/).
 
 ## Stack
 
