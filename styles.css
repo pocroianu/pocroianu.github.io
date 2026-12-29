@@ -159,6 +159,10 @@ html:not(.js) :is(.board, .theme-toggle, .field input, .bunny-controls) { displa
 .note { font-size: .92rem; line-height: 1.45; }
 
 .project-salary { background: var(--butter); color: var(--ink); --accent: #0c2b2e; --on-accent: #fff; --track: #d9a83a; }
+.project-watt { background: var(--teal); color: #edf5f0; --accent: var(--butter); --on-accent: var(--ink); --track: #3c7c78; }
+#power-bars { display: flex; align-items: end; gap: 1%; height: 6rem; }
+#power-bars i { flex: 1; background: var(--butter); height: 100%; }
+#power-bars i.idle { background: var(--coral); height: 12.86%; }
 .project-pension { background: var(--teal); color: #edf5f0; --accent: var(--butter); --on-accent: var(--ink); --track: #3c7c78; }
 .project-eu { background: var(--surface); }
 .project-pixi { background: var(--coral); color: var(--ink); --accent: #0c2b2e; --on-accent: #fff; }
@@ -217,10 +221,10 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 24px; background: v
 
 @media (min-width: 900px) {
   .projects { grid-template-columns: 5fr 7fr; }
-  .project-salary { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); }
-  .project-salary .project-text { grid-template-rows: auto auto auto 1fr; align-content: stretch; }
-  .project-salary h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); font-stretch: 120%; font-weight: 850; }
-  .project-salary .actions { align-self: end; }
+  .project-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); }
+  .project-wide .project-text { grid-template-rows: auto auto auto 1fr; align-content: stretch; }
+  .project-wide h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); font-stretch: 120%; font-weight: 850; }
+  .project-wide .actions { align-self: end; }
   .eu-demo { flex: 1; align-content: center; grid-template-columns: 1.9fr 1fr; }
   .project-pixi h3 { font-size: clamp(2rem, 3.6vw, 3.4rem); font-weight: 850; }
 }

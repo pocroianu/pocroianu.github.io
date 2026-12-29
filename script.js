@@ -256,6 +256,22 @@
   syncTheme();
   if (!$("projects")) return;
 
+  /* Wattmeter preview: 30 days at 130 bani per kWh. */
+  const pcHours = $("pc-hours");
+  if (pcHours) {
+    const bars = Array.from({ length: 24 }, () => $("power-bars").appendChild(document.createElement("i")));
+    function updatePower() {
+      const hours = pcHours.valueAsNumber;
+      const wh = 350 * hours + 45 * (24 - hours);
+      $("pc-hours-out").textContent = hours + " h";
+      $("pc-cost").textContent = (Math.round(wh * 30 * 130 / 1000) / 100).toFixed(2) + " lei";
+      bars.forEach((bar, i) => bar.classList.toggle("idle", i >= hours));
+    }
+    pcHours.addEventListener("input", updatePower);
+    updatePower();
+  }
+
+
   /* ---------- Salary preview: one tile per 100 lei ---------- */
   var fmt = function (n) { return Math.round(n).toLocaleString("en-US"); };
   var gross = $("gross"), coins = $("coins");

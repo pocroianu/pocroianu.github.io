@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <script src="/theme-init.js"></script>
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=wattmeter">
+  <script src="./theme-init.js"></script>
+  <script src="script.js?v=wattmeter" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,7 +80,29 @@
         </header>
 
         <div class="projects">
-          <article class="project project-salary" data-reveal>
+          <article class="project project-wide project-watt" data-reveal>
+            <div class="project-text">
+              <h3>Wattmeter</h3>
+              <p>Estimate your PC's electricity bill and see how much you could save by shutting down instead of leaving it idle.</p>
+              <p class="tech">Blood &middot; WebAssembly &middot; React</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="https://pocroianu.net/wattmeter/" target="_blank" rel="noopener noreferrer">Open Wattmeter</a>
+                <a class="btn btn-plain" href="https://github.com/pocroianu/wattmeter" target="_blank" rel="noopener noreferrer" aria-label="Wattmeter source code">Source</a>
+              </div>
+            </div>
+            <div class="demo">
+              <div class="field">
+                <label for="pc-hours">Active hours per day</label>
+                <output for="pc-hours" id="pc-hours-out">4 h</output>
+                <input id="pc-hours" type="range" min="0" max="24" value="4">
+              </div>
+              <div id="power-bars" aria-hidden="true"></div>
+              <div class="big-number" id="pc-cost" aria-live="polite">89.70 lei</div>
+              <p class="note">30 days at 1.30 lei/kWh. Each bar is one hour at 350 W active or 45 W idle.</p>
+            </div>
+          </article>
+
+          <article class="project project-wide project-salary" data-reveal>
             <div class="project-text">
               <h3>Romania Salary Calculator</h3>
               <p>Gross-to-net salary calculator for Romania with clear tax, CAS, CASS, and employer contribution breakdowns.</p>
