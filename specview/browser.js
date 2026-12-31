@@ -138,7 +138,7 @@ bench.onclick=async()=>{
 async function start() {
   const data=collect()
   try {
-    const web=await import('./blood-core.js')
+    const web=await import('./blood-core.js'+new URL(import.meta.url).search)
     mountIsland=web.mountIsland
     ;[runtime]=await Promise.all([web.loadWasmInstance('./specview.wasm?v=6c5bf35'),web.preloadFeatures('host')])
   } catch {
