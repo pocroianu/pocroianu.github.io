@@ -7,12 +7,12 @@
 <meta name="description" content="Inspect your PC components and export a local snapshot.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
-<script defer src="blood-tap.min.js"></script>
-<script defer src="client.js"></script>
+<script type="module" src="browser.js"></script>
 </head>
 <body>
 <main>
 <header><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8 15 1 28 8 15 15ZM2 15 15 22 28 15M2 22 15 29 28 22"/></svg>Specview</strong><span>Local hardware report</span></header>
+<div id="snapshot">
 <section class="hero">
 <div><h1>Your PC</h1><p id="status" role="status">Reading hardware…</p>
 <div class="tools"><button id="refresh" disabled>Refresh</button><button id="save" disabled>Save report</button></div></div>
@@ -22,5 +22,6 @@
 <p id="notice" hidden></p>
 <nav role="tablist" aria-label="Hardware categories"></nav>
 <div id="panels"></div>
+</div>
 <footer>Readings are snapshots. Refresh to update them. Reports stay on this device.</footer>
 </main></body></html>

@@ -43,3 +43,6 @@ footer{padding:28px 0 40px}
 @media(hover:hover){button:hover:enabled{filter:brightness(1.16)}}
 @media(max-width:740px){#panels > section:not([hidden]){grid-template-columns:minmax(0,1fr)}article{padding:20px}.hero img{display:none}header span{font-size:12px}nav{gap:20px}dl{font-size:13px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
+.notice{color:var(--mute)}
+.gpu dl{grid-template-columns:1fr}
+.gpu dd{text-align:left;font-size:13px}
