@@ -6,6 +6,15 @@
   var motion = matchMedia("(prefers-reduced-motion: reduce)");
   var themeListeners = [];
 
+  var display = $("spec-display");
+  if (display) {
+    function updateDisplay() {
+      display.textContent = screen.width + " \u00d7 " + screen.height;
+    }
+    updateDisplay();
+    window.addEventListener("resize", updateDisplay);
+  }
+
   /* ---------- Theme ---------- */
   var toggle = $("theme-toggle");
   function syncTheme() {

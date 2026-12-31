@@ -32,6 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html styles.css theme-init.js script.js 404.html robots.txt .nojekyll CNAME _site/
+          cp -R specview _site/
 
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

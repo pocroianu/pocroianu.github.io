@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Specview | PC hardware</title>
+<meta name="description" content="Inspect your PC components and export a local snapshot.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script defer src="blood-tap.min.js"></script>
+<script defer src="client.js"></script>
+</head>
+<body>
+<main>
+<header><strong><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M2 8 15 1 28 8 15 15ZM2 15 15 22 28 15M2 22 15 29 28 22"/></svg>Specview</strong><span>Local hardware report</span></header>
+<section class="hero">
+<div><h1>Your PC</h1><p id="status" role="status">Reading hardware…</p>
+<div class="tools"><button id="refresh" disabled>Refresh</button><button id="save" disabled>Save report</button></div></div>
+<img src="chip.svg" alt="" width="280" height="180">
+</section>
+<noscript>Enable JavaScript to read your system.</noscript>
+<p id="notice" hidden></p>
+<nav role="tablist" aria-label="Hardware categories"></nav>
+<div id="panels"></div>
+<footer>Readings are snapshots. Refresh to update them. Reports stay on this device.</footer>
+</main></body></html>

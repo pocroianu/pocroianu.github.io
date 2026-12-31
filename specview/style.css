@@ -1,0 +1,45 @@
+/* Hallmark: Specview, a local hardware inventory */
+/* Critique: keep scan actions close to the timestamp and align values for comparison. */
+:root{color-scheme:dark;--base:#0d1016;--surface:#161b24;--line:#2c3442;--text:#f2f5fb;--mute:#abb6c9;--mint:#77e9cd;--blue:#86bfff;--gold:#ffce85;--font:system-ui,sans-serif;--mono:Consolas,monospace}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--base);color:var(--text);font:16px var(--font)}
+main{margin:auto;width:min(1040px,92%)}
+header,header strong,.hero,.tools,nav,.metric,.label{display:flex;align-items:center;gap:12px}
+header,.hero,.metric{justify-content:space-between}
+header{height:72px;border-bottom:1px solid var(--line);font-size:14px;color:var(--mute)}
+header strong{color:var(--text);font-size:21px;letter-spacing:-.04em}
+svg{fill:none;stroke:var(--mint);stroke-width:2}
+.hero{padding:24px 0}
+h1,h2{min-width:0;overflow-wrap:break-word;text-wrap:balance;margin:0;letter-spacing:-.04em}
+h1{font-size:clamp(44px,6vw,68px);line-height:1.04}
+h2{font-size:clamp(20px,2.1vw,26px);margin:12px 0 24px;line-height:1.2}
+p{margin:12px 0 20px;color:var(--mute)}
+.hero img{width:32%;height:auto}
+button{color:var(--text);font:600 15px var(--font);padding:0 20px;min-height:44px;background:var(--surface);border:1px solid var(--line);border-radius:8px;cursor:pointer;transition:transform 150ms ease-out}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+#refresh{background:var(--mint);color:var(--base)}
+#notice{color:var(--gold)}
+nav{gap:28px;border-bottom:1px solid var(--line);margin-bottom:20px}
+nav button{background:none;border:none;color:var(--mute);padding:0 0 8px;border-radius:0}
+[aria-selected=true]{color:var(--mint);box-shadow:inset 0 -2px var(--mint)}
+#panels > section:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{--accent:var(--mint);padding:24px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.gpu,.board,.disk{--accent:var(--blue)}
+.ram,.screen{--accent:var(--gold)}
+.label{font-size:15px;color:var(--accent);font-weight:600;gap:8px}
+.label:before{content:'';width:14px;height:14px;border:2px solid;border-radius:3px;box-shadow:inset 0 0 0 3px var(--surface);background:var(--accent)}
+.metric,dl,footer{font-size:14px;color:var(--mute)}
+.metric strong,dd{color:var(--text);font-variant-numeric:tabular-nums}
+progress{width:100%;height:6px;border:0;border-radius:8px;appearance:none;background:var(--line);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent)}
+progress::-moz-progress-bar{background:var(--accent)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin:20px 0 0}
+dd{text-align:right;margin:0;overflow-wrap:anywhere;font-family:var(--mono)}
+footer{padding:28px 0 40px}
+@media(hover:hover){button:hover:enabled{filter:brightness(1.16)}}
+@media(max-width:740px){#panels > section:not([hidden]){grid-template-columns:minmax(0,1fr)}article{padding:20px}.hero img{display:none}header span{font-size:12px}nav{gap:20px}dl{font-size:13px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}

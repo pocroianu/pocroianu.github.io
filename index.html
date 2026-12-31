@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,100..900&amp;family=Hanken+Grotesk:wght@400..700&amp;display=swap">
   <link rel="stylesheet" href="styles.css?v=wattmeter">
   <script src="./theme-init.js"></script>
-  <script src="script.js?v=wattmeter" defer></script>
+  <script src="script.js?v=specview" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@
       <div class="wrap">
         <header class="section-head">
           <h2 id="projects-title">Live web tools</h2>
-          <p>Calculators and visualizations hosted on GitHub Pages. Each one has a small working preview here.</p>
+          <p>Tools and calculators hosted on GitHub Pages. Each one has a small working preview here.</p>
         </header>
 
         <div class="projects">
@@ -99,6 +99,22 @@
               <div id="power-bars" aria-hidden="true"></div>
               <div class="big-number" id="pc-cost" aria-live="polite">89.70 lei</div>
               <p class="note">30 days at 1.30 lei/kWh. Each bar is one hour at 350 W active or 45 W idle.</p>
+            </div>
+          </article>
+
+          <article class="project project-wide project-specview" data-reveal>
+            <div class="project-text">
+              <h3>Specview</h3>
+              <p>See what your browser reports about your processor, memory, graphics and display. Save a snapshot on your device.</p>
+              <p class="tech">TypeScript &middot; Browser APIs</p>
+              <div class="actions">
+                <a class="btn btn-primary" href="/specview/">Open Specview</a>
+              </div>
+            </div>
+            <div class="demo">
+              <p>Your display</p>
+              <div class="big-number" id="spec-display">View in Specview</div>
+              <p class="note">Screen dimensions in CSS pixels. Zoom and display scaling can affect these numbers.</p>
             </div>
           </article>
 
