@@ -140,7 +140,7 @@ async function start() {
   try {
     const web=await import('./blood-core.js')
     mountIsland=web.mountIsland
-    ;[runtime]=await Promise.all([web.loadWasmInstance('./specview.wasm?v=d911f71'),web.preloadFeatures('host')])
+    ;[runtime]=await Promise.all([web.loadWasmInstance('./specview.wasm?v=6c5bf35'),web.preloadFeatures('host')])
   } catch {
     runtime=null
   }

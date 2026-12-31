@@ -430,8 +430,10 @@ export function mountIsland(root, runtime, islandId, partName, propBytes = EMPTY
   }
 
   let activeEv = null, activeStopped = false;
+  let domEvents = 0; // DOM events sent to a handler; tells `compositionend` whether one got the text.
 
   function dispatchDom(evCode, name, e, el, id) {
+    domEvents++;
     const pl = encodeDomPayload(evCode, e, el);
     const msg = new Writer(32 + pl.byteLength).u8(1).u32(epoch).u8(evCode).u64(id).bytes(pl).done();
     if (BW_EXT) {
@@ -543,10 +545,13 @@ export function mountIsland(root, runtime, islandId, partName, propBytes = EMPTY
         const el = e.target;
         if (!el) return;
         el._bwComposing = false;
+        const sent = domEvents, drawn = epoch;
         bubble(12, "input", { target: el, isComposing: false, stopPropagation: () => e.stopPropagation?.() }, el);
         const held = el._bwHeld ?? null;
         el._bwHeld = null;
-        if (held !== null && el.value !== held) el.value = held;
+        // Every draw raises `epoch`. A handler that took the text without one (`skip_draw`) has newer state than `held`.
+        const stale = domEvents !== sent && epoch === drawn;
+        if (held !== null && !stale && el.value !== held) el.value = held;
         // Read after dispatch, so a value the app wrote back still counts as the committed one.
         el._bwCommitted = String(el.value ?? "");
       };
