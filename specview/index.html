@@ -6,8 +6,8 @@
 <title>Specview | PC hardware</title>
 <meta name="description" content="Inspect your PC components and export a local snapshot.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css">
-<script type="module" src="browser.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="browser.js?v=2"></script>
 </head>
 <body>
 <main>
@@ -23,5 +23,9 @@
 <nav role="tablist" aria-label="Hardware categories"></nav>
 <div id="panels"></div>
 </div>
+<section class="bench">
+<div><h2>Performance</h2><p id="bench-status" role="status">A short CPU, memory and graphics test. Runs only when you start it.</p></div>
+<button id="benchmark" disabled>Run tests</button>
+</section>
 <footer>Readings are snapshots. Refresh to update them. Reports stay on this device.</footer>
 </main></body></html>

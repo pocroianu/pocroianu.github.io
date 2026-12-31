@@ -44,5 +44,19 @@ footer{padding:28px 0 40px}
 @media(max-width:740px){#panels > section:not([hidden]){grid-template-columns:minmax(0,1fr)}article{padding:20px}.hero img{display:none}header span{font-size:12px}nav{gap:20px}dl{font-size:13px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
 .notice{color:var(--mute)}
-.gpu dl{grid-template-columns:1fr}
-.gpu dd{text-align:left;font-size:13px}
+#notice{color:var(--mute)}
+#panels > section{align-items:start}
+article,dt,dd{min-width:0;overflow-wrap:anywhere}
+dl{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}
+summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+details dl{grid-template-columns:1fr;gap:4px}
+details dd{text-align:left;margin-bottom:10px;font:14px/1.5 var(--font)}
+.os,.network{--accent:var(--blue)}
+@media(max-width:450px){.tools{gap:8px}button{padding:0 12px}}
+
+.bench{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:24px;padding-top:20px}
+.bench h2,.bench p{margin:0}
+.bench p{margin-top:6px;font-size:14px}
+.speed{--accent:var(--blue)}
