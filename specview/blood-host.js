@@ -346,6 +346,122 @@ function execIdb(cmd, send, retried = false) {
     }
   }, (err) => send(encodeIdbErr(err)));
 }
+const MAX_PK_OPTS = 65_536;
+const MAX_PK_RESP = 131_072;
+const PK_MEDIATION = ["optional", "conditional", "required", "silent"];
+
+function getWebAuthn() {
+  try {
+    const pkc = typeof PublicKeyCredential !== "undefined" ? PublicKeyCredential : null;
+    const creds = typeof navigator !== "undefined" ? navigator?.credentials : null;
+    if (!pkc || !creds) return null;
+    if (typeof isSecureContext === "boolean" && !isSecureContext) return null;
+    return { pkc, creds };
+  } catch { return null; }
+}
+
+function b64uDecode(s) {
+  if (typeof s !== "string" || !/^[A-Za-z0-9_-]*$/.test(s) || (s.length & 3) === 1) {
+    throw new TypeError("invalid base64url");
+  }
+  const pad = (4 - (s.length & 3)) & 3;
+  const bin = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat(pad));
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
+function b64uEncode(buf) {
+  if (!(buf instanceof ArrayBuffer) && !ArrayBuffer.isView(buf)) throw new TypeError("expected binary buffer");
+  const u8 = ArrayBuffer.isView(buf) ? new Uint8Array(buf.buffer, buf.byteOffset, buf.byteLength) : new Uint8Array(buf);
+  let bin = "";
+  for (let i = 0; i < u8.length; i += 0x8000) {
+    bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+  }
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+function mapPkDescriptors(list) {
+  if (!Array.isArray(list)) throw new TypeError("credentials must be an array");
+  return list.map((d) => {
+    if (!d || typeof d !== "object") throw new TypeError("invalid credential descriptor");
+    return { ...d, id: b64uDecode(d.id) };
+  });
+}
+
+function parsePkOptions(pkc, isCreate, json) {
+  const raw = JSON.parse(json);
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new TypeError("options must be an object");
+  if (isCreate) {
+    if (typeof pkc.parseCreationOptionsFromJSON === "function") return pkc.parseCreationOptionsFromJSON(raw);
+    if (!raw.user || typeof raw.user !== "object") throw new TypeError("missing user");
+    const out = { ...raw, challenge: b64uDecode(raw.challenge), user: { ...raw.user, id: b64uDecode(raw.user.id) } };
+    if (raw.excludeCredentials !== undefined) out.excludeCredentials = mapPkDescriptors(raw.excludeCredentials);
+    return out;
+  }
+  if (typeof pkc.parseRequestOptionsFromJSON === "function") return pkc.parseRequestOptionsFromJSON(raw);
+  const out = { ...raw, challenge: b64uDecode(raw.challenge) };
+  if (raw.allowCredentials !== undefined) out.allowCredentials = mapPkDescriptors(raw.allowCredentials);
+  return out;
+}
+
+const nonEmptyStr = (v) => typeof v === "string" && v.length > 0;
+
+function serializePkCred(cred) {
+  if (typeof cred.toJSON === "function") {
+    try {
+      const j = cred.toJSON();
+      const jr = j && j.response;
+      if (nonEmptyStr(j?.id) && nonEmptyStr(jr?.clientDataJSON) &&
+          (nonEmptyStr(jr.attestationObject) || (nonEmptyStr(jr.authenticatorData) && nonEmptyStr(jr.signature)))) {
+        return JSON.stringify(j);
+      }
+    } catch { /* fall back to manual base64url encoding (e.g. extension wrappers throwing Illegal invocation) */ }
+  }
+  const r = cred.response || {};
+  const response = { clientDataJSON: b64uEncode(r.clientDataJSON) };
+  if (r.attestationObject != null) {
+    response.attestationObject = b64uEncode(r.attestationObject);
+    if (typeof r.getTransports === "function") {
+      const tr = r.getTransports();
+      if (Array.isArray(tr)) response.transports = tr;
+    }
+  } else {
+    response.authenticatorData = b64uEncode(r.authenticatorData);
+    response.signature = b64uEncode(r.signature);
+    if (r.userHandle != null) response.userHandle = b64uEncode(r.userHandle);
+  }
+  const out = { id: cred.id, rawId: b64uEncode(cred.rawId), type: cred.type || "public-key", response, clientExtensionResults: {} };
+  if (cred.authenticatorAttachment != null) out.authenticatorAttachment = cred.authenticatorAttachment;
+  return JSON.stringify(out);
+}
+
+function encodePkReply(reqId, status, extra) {
+  if (status === 0) return new W(13 + extra.byteLength).u64(reqId).u8(0).bytes(extra).done();
+  if (status === 6) {
+    const msg = truncUtf8(extra || "webauthn error", 512);
+    return new W(13 + msg.length * 3).u64(reqId).u8(6).str(msg).done();
+  }
+  if (status === 7) return new W(10).u64(reqId).u8(7).u8(extra).done();
+  return new W(9).u64(reqId).u8(status).done();
+}
+
+function encodePkErr(reqId, err) {
+  const name = typeof err?.name === "string" ? err.name : "";
+  if (name === "NotAllowedError" || name === "AbortError") return encodePkReply(reqId, 1);
+  if (name === "InvalidStateError") return encodePkReply(reqId, 3);
+  if (name === "SecurityError") return encodePkReply(reqId, 4);
+  if (name === "TypeError" || name === "SyntaxError" || name === "EncodingError") return encodePkReply(reqId, 5);
+  const msg = typeof err?.message === "string" ? err.message : "";
+  const label = name && msg && msg !== name ? `${name}: ${msg}` : (name || msg || "webauthn error");
+  return encodePkReply(reqId, 6, label);
+}
+
+function probePkFlag(pkc, fn) {
+  try {
+    return typeof fn === "function" ? Promise.resolve(fn.call(pkc)).then(Boolean, () => false) : Promise.resolve(false);
+  } catch { return Promise.resolve(false); }
+}
 const WIDGET_SEL = '[role="slider"],[role="spinbutton"],[role="radio"],[role="listbox"],[role="combobox"],[role="menu"],[role="menubar"],[role="menuitem"],[role="menuitemradio"],[role="menuitemcheckbox"],[role="tree"],[role="treeitem"],[role="treegrid"],[role="grid"],[role="gridcell"],[role="img"],[role="application"],[role="scrollbar"],[role="separator"][tabindex],video[controls],audio[controls],svg[role="button"],canvas[role="button"],svg [role="button"],[data-bw-keys]';
 const buses = new WeakMap();
 let activeRafTs = null;
@@ -599,6 +715,8 @@ export function createHost(host) {
   let pendingWsFlush = false;
   const onceRafs = new Set();
   const fileSeq = new Map();
+  const passkeys = new Map(); // BigInt reqId -> AbortController
+  let pkEpoch = 0;
   let wordState = null;
   let disposed = false;
 
@@ -1518,6 +1636,89 @@ export function createHost(host) {
         execIdb(cmd, send);
         break;
       }
+      case 36: { // HC_WEBAUTHN
+        if (r.p + 9 > r.b.byteLength) break;
+        const op = r.u8();
+        const reqId = r.u64();
+        const epoch = pkEpoch;
+        const send = (pl) => {
+          queueMicrotask(() => {
+            if (epoch === pkEpoch && alive(gen)) host.sendHost(45, "", pl);
+          });
+        };
+        if (op === 3) { // abort
+          if (r.p !== r.b.byteLength) break;
+          const ac = passkeys.get(reqId);
+          if (ac) {
+            passkeys.delete(reqId);
+            try { ac.abort(); } catch {}
+          }
+          break;
+        }
+        if (op === 4) { // available
+          if (r.p !== r.b.byteLength) { send(encodePkReply(reqId, 5)); break; }
+          const wa = getWebAuthn();
+          if (!wa) { send(encodePkReply(reqId, 7, 0)); break; }
+          Promise.all([
+            probePkFlag(wa.pkc, wa.pkc.isUserVerifyingPlatformAuthenticatorAvailable),
+            probePkFlag(wa.pkc, wa.pkc.isConditionalMediationAvailable),
+          ]).then(([plat, cond]) => send(encodePkReply(reqId, 7, 1 | (plat ? 2 : 0) | (cond ? 4 : 0))));
+          break;
+        }
+        if (op !== 1 && op !== 2) { send(encodePkReply(reqId, 5)); break; }
+        const isCreate = op === 1;
+        const optJson = idbTakeStr(r, 1, MAX_PK_OPTS);
+        let med = 0;
+        if (!isCreate) {
+          if (r.p >= r.b.byteLength) { send(encodePkReply(reqId, 5)); break; }
+          med = r.u8();
+        }
+        if (optJson === null || med >= PK_MEDIATION.length || r.p !== r.b.byteLength) {
+          send(encodePkReply(reqId, 5));
+          break;
+        }
+        const wa = getWebAuthn();
+        const fn = wa && (isCreate ? wa.creds.create : wa.creds.get);
+        if (!wa || typeof fn !== "function") { send(encodePkReply(reqId, 2)); break; }
+        let publicKey;
+        try { publicKey = parsePkOptions(wa.pkc, isCreate, optJson); }
+        catch (err) { send(encodePkErr(reqId, err)); break; }
+        const prev = passkeys.get(reqId);
+        if (prev) { try { prev.abort(); } catch {} }
+        const ac = typeof AbortController === "function" ? new AbortController() : null;
+        if (ac) passkeys.set(reqId, ac);
+        const reqOpts = { publicKey };
+        if (ac) reqOpts.signal = ac.signal;
+        if (!isCreate) reqOpts.mediation = PK_MEDIATION[med];
+        const release = () => { if (ac && passkeys.get(reqId) === ac) passkeys.delete(reqId); };
+        let p;
+        try { p = Promise.resolve(fn.call(wa.creds, reqOpts)); }
+        catch (err) { release(); send(encodePkErr(reqId, err)); break; }
+        p.then((cred) => {
+          release();
+          if (ac?.signal.aborted || !cred) { send(encodePkReply(reqId, 1)); return; }
+          let eb;
+          try {
+            const json = serializePkCred(cred);
+            if (typeof json !== "string") throw new Error("invalid credential JSON");
+            eb = te.encode(json);
+          } catch (err) {
+            const name = typeof err?.name === "string" ? err.name : "";
+            const msg = typeof err?.message === "string" ? err.message : "";
+            send(encodePkReply(reqId, 6, name && msg && msg !== name ? `${name}: ${msg}` : (name || msg || "credential serialization failed")));
+            return;
+          }
+          if (!eb.byteLength || eb.byteLength > MAX_PK_RESP) {
+            send(encodePkReply(reqId, 6, "credential response too large"));
+            return;
+          }
+          send(encodePkReply(reqId, 0, eb));
+        }, (err) => {
+          release();
+          send(encodePkErr(reqId, err));
+        });
+        break;
+      }
       case 29: { // HC_WS_SEND
         const key = r.str(), tag = r.u8();
         const frame = tag === 0 ? r.str() : (tag === 1 ? r.bytes().slice() : null);
@@ -1557,6 +1758,11 @@ export function createHost(host) {
     }
     subs.clear();
     fileSeq.clear();
+    pkEpoch++;
+    for (const ac of passkeys.values()) {
+      try { ac.abort(); } catch {}
+    }
+    passkeys.clear();
     sockets.clear();
     pendingWs.clear();
     pendingWsFlush = false;

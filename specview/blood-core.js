@@ -747,6 +747,7 @@ export function mountIsland(root, runtime, islandId, partName, propBytes = EMPTY
     let lastTpl = null;
     let frag = null;
     let fragPar = null;
+    const hasSel = globalThis.document?.getSelection?.()?.isCollapsed === false;
     let fragParId = -1;
     const flushFrag = () => {
       if (frag && fragPar) fragPar.appendChild(frag);
@@ -809,7 +810,7 @@ export function mountIsland(root, runtime, islandId, partName, propBytes = EMPTY
           if (el) {
             const old = el.nodeValue;
             if (old !== text) {
-              if (old && el.appendData && text.startsWith(old)) el.appendData(text.slice(old.length));
+              if (hasSel && old && el.appendData && text.startsWith(old)) el.appendData(text.slice(old.length));
               else el.nodeValue = text;
             }
           }
@@ -1405,8 +1406,18 @@ export function mountIsland(root, runtime, islandId, partName, propBytes = EMPTY
       throw err;
     }
 
+    if (!restoreOut.byteLength) {
+      // Production dispatchers (dispatch_prod / dispatch_bare) omit HOST_RESTORE and return 0 bytes
+      // without inserting an island; keep the live runtime and ask the dev client to reload.
+      try { nextRt.call(ABI.CLOSE, islandId, EMPTY, "CLOSE"); } catch {}
+      return {
+        status: 3, note: "hmr-unsupported", reload: true,
+        snapBytes: snap.byteLength, patchBytes: 0, ops: 0, created: 0,
+        instMs, swapMs: Math.round(performance.now() - t0), buildMs: meta.elapsed_ms ?? 0,
+      };
+    }
     const rr = new Reader(restoreOut);
-    const status = restoreOut.byteLength ? rr.u8() : 2;
+    const status = rr.u8();
     const note = restoreOut.byteLength > 1 ? rr.str() : "restored";
 
     const oldRt = rt;
