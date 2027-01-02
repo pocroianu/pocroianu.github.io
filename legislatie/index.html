@@ -3,14 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Legislație pentru salarii și pensii | Pocroianu</title>
+    <title>Legislația României pe înțelesul tuturor | Pocroianu</title>
     <meta
       name="description"
-      content="Urmărește verificarea regulilor de calcul pentru salarii și pensii în România. Consultă sursele oficiale și actele normative analizate."
+      content="Caută acte normative din România. Află ce se schimbă, cine este vizat și ce termene sunt prevăzute în textul oficial."
     />
     <link rel="canonical" href="https://pocroianu.net/legislatie/" />
     <link rel="stylesheet" href="./style-3NVFMVWT.css" />
-    <script defer src="./app-G2SVES52.js"></script>
+    <script defer src="./app-LLALQAZG.js"></script>
   </head>
   <body class="pui-root" data-theme="system">
     <div class="page">
@@ -24,12 +24,12 @@
       </header>
       <main>
         <section class="pui-result" aria-labelledby="heading">
-          <h1 id="heading">Legislația pentru salarii și pensii</h1>
-          <p>Verificăm regulile din calculatoare folosind sursele oficiale din România.</p>
+          <h1 id="heading">Legislația pe înțelesul tuturor</h1>
+          <p>Află ce se schimbă în România, pe cine privește și ce termene trebuie să ai în vedere.</p>
           <div class="metrics pui-nums" hidden>
-            <div><strong id="verified"></strong><span>reguli confirmate</span></div>
+            <div><strong id="verified"></strong><span>reguli de calcul confirmate</span></div>
             <div><strong id="date"></strong><span>data verificării</span></div>
-            <a href="#acte" id="jump"></a>
+            <a href="#calendar" id="jump"></a>
           </div>
         </section>
         <noscript
@@ -41,32 +41,9 @@
         <p id="warning" role="alert" hidden></p>
         <div id="progress" role="status" hidden>Se încarcă ultimele verificări…</div>
         <div id="content" hidden>
-          <section aria-labelledby="rules-title">
-            <div class="line">
-              <h2 id="rules-title">Reguli de calcul</h2>
-              <div class="pui-segments" role="radiogroup" aria-label="Filtrează regulile și actele">
-                <label class="pui-segment"
-                  ><input type="radio" name="group" value="all" checked />Toate</label
-                >
-                <label class="pui-segment"><input type="radio" name="group" value="salary" />Salarii</label>
-                <label class="pui-segment"><input type="radio" name="group" value="pension" />Pensii</label>
-              </div>
-            </div>
-            <div id="rules"></div>
-            <p class="note">
-              Deschide fiecare regulă pentru a consulta sursele. Verificarea acoperă doar prevederile urmărite
-              și nu înlocuiește consilierea de specialitate.
-            </p>
-          </section>
-          <section id="calendar" aria-labelledby="calendar-title">
-            <div class="line"><h2 id="calendar-title">Calendar legislativ</h2></div>
-            <p class="note" id="calendar-note"></p>
-            <ul id="upcoming"></ul>
-            <button type="button" id="show-calendar" hidden>Vezi toate datele</button>
-          </section>
           <section id="acte" aria-labelledby="reviews-title">
             <div class="line">
-              <h2 id="reviews-title">Acte pe înțelesul tuturor</h2>
+              <h2 id="reviews-title">Acte normative și decizii</h2>
             </div>
             <div class="line">
               <strong id="summary-count" class="pui-nums"></strong>
@@ -108,6 +85,29 @@
             <p id="count" role="status"></p>
             <ol id="reviews"></ol>
             <button id="more" type="button" hidden>Arată mai multe acte</button>
+          </section>
+          <section id="calendar" aria-labelledby="calendar-title">
+            <div class="line"><h2 id="calendar-title">Calendar legislativ</h2></div>
+            <p class="note" id="calendar-note"></p>
+            <ul id="upcoming"></ul>
+            <button type="button" id="show-calendar" hidden>Vezi toate datele</button>
+          </section>
+          <section aria-labelledby="rules-title">
+            <div class="line">
+              <h2 id="rules-title">Salarii și pensii</h2>
+              <div class="pui-segments" role="radiogroup" aria-label="Filtrează regulile de calcul">
+                <label class="pui-segment"
+                  ><input type="radio" name="group" value="all" checked />Toate</label
+                >
+                <label class="pui-segment"><input type="radio" name="group" value="salary" />Salarii</label>
+                <label class="pui-segment"><input type="radio" name="group" value="pension" />Pensii</label>
+              </div>
+            </div>
+            <div id="rules"></div>
+            <p class="note">
+              Deschide fiecare regulă pentru a consulta sursele. Verificarea acoperă doar prevederile urmărite
+              și nu înlocuiește consilierea de specialitate.
+            </p>
           </section>
         </div>
       </main>
