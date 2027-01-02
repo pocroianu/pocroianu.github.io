@@ -68,17 +68,20 @@
             <div class="line">
               <h2 id="reviews-title">Acte pe înțelesul tuturor</h2>
             </div>
+            <div class="line">
+              <strong id="summary-count" class="pui-nums"></strong>
+              <progress id="summary-progress" aria-labelledby="summary-count"></progress>
+            </div>
             <p class="note" id="coverage"></p>
+            <p class="attention" id="excluded" hidden role="status"></p>
             <form id="filters" role="search" aria-label="Filtrează actele">
               <label class="search"
                 >Caută în acte
                 <input id="query" type="search" placeholder="Titlu, număr sau cuvinte din rezumat" />
               </label>
               <label
-                >Rezumat<select id="status">
-                  <option value="">Toate rezumatele</option>
-                  <option value="reviewed">Analizate</option>
-                  <option value="auto">Automate</option>
+                >Stadiul analizei<select id="status">
+                  <option value="">Toate stadiile</option>
                 </select></label
               >
               <label
