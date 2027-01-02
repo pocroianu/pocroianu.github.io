@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ro">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Legislație pentru salarii și pensii | Pocroianu</title>
+    <meta
+      name="description"
+      content="Urmărește verificarea regulilor de calcul pentru salarii și pensii în România. Consultă sursele oficiale și actele normative analizate."
+    />
+    <link rel="canonical" href="https://pocroianu.net/legislatie/" />
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body class="pui-root" data-theme="system">
+    <div class="page">
+      <header>
+        <a class="brand" href="/">pocroianu.net</a>
+        <div role="radiogroup" aria-label="Temă" class="pui-theme-toggle" hidden>
+          <button class="pui-theme-option" role="radio" data-mode="light">Deschisă</button>
+          <button class="pui-theme-option" role="radio" data-mode="system">Sistem</button>
+          <button class="pui-theme-option" role="radio" data-mode="dark">Închisă</button>
+        </div>
+      </header>
+      <main>
+        <section class="pui-result" aria-labelledby="heading">
+          <h1 id="heading">Legislația pentru salarii și pensii</h1>
+          <p>Verificăm regulile din calculatoare folosind sursele oficiale din România.</p>
+          <div class="metrics pui-nums" hidden>
+            <div><strong id="verified"></strong><span>reguli confirmate</span></div>
+            <div><strong id="date"></strong><span>data verificării</span></div>
+            <a href="#acte" id="jump"></a>
+          </div>
+        </section>
+        <noscript
+          ><p>
+            Activează JavaScript pentru a consulta regulile sau
+            <a href="./status.json">descarcă datele în format JSON</a>.
+          </p></noscript
+        >
+        <p id="warning" role="alert" hidden></p>
+        <div id="progress" role="status" hidden>Se încarcă ultimele verificări…</div>
+        <div id="content" hidden>
+          <section aria-labelledby="rules-title">
+            <div class="line">
+              <h2 id="rules-title">Reguli de calcul</h2>
+              <div class="pui-segments" role="radiogroup" aria-label="Filtrează regulile și actele">
+                <label class="pui-segment"
+                  ><input type="radio" name="group" value="all" checked />Toate</label
+                >
+                <label class="pui-segment"><input type="radio" name="group" value="salary" />Salarii</label>
+                <label class="pui-segment"><input type="radio" name="group" value="pension" />Pensii</label>
+              </div>
+            </div>
+            <div id="rules"></div>
+            <p class="note">
+              Deschide fiecare regulă pentru a consulta sursele. Verificarea acoperă doar prevederile urmărite
+              și nu înlocuiește consilierea de specialitate.
+            </p>
+          </section>
+          <section id="acte" aria-labelledby="reviews-title">
+            <div class="line">
+              <h2 id="reviews-title">Acte analizate</h2>
+              <input
+                id="query"
+                type="search"
+                aria-label="Caută în titlurile actelor"
+                placeholder="Caută după titlu sau număr"
+              />
+            </div>
+            <p id="count" role="status"></p>
+            <ol id="reviews"></ol>
+            <button id="more" type="button" hidden>Arată mai multe acte</button>
+          </section>
+        </div>
+      </main>
+      <footer>
+        <nav aria-label="Calculatoare">
+          <a href="/calculator-salariu/">Calculator salariu</a>
+          <a href="/calculator-pensie/">Calculator pensie</a>
+        </nav>
+        <a href="https://legislatie.just.ro/">Portalul Legislativ</a>
+      </footer>
+    </div>
+  </body>
+</html>
