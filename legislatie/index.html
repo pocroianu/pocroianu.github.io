@@ -58,16 +58,52 @@
               și nu înlocuiește consilierea de specialitate.
             </p>
           </section>
+          <section id="calendar" aria-labelledby="calendar-title">
+            <div class="line"><h2 id="calendar-title">Calendar legislativ</h2></div>
+            <p class="note" id="calendar-note"></p>
+            <ul id="upcoming"></ul>
+            <button type="button" id="show-calendar" hidden>Vezi toate datele</button>
+          </section>
           <section id="acte" aria-labelledby="reviews-title">
             <div class="line">
-              <h2 id="reviews-title">Acte analizate</h2>
-              <input
-                id="query"
-                type="search"
-                aria-label="Caută în titlurile actelor"
-                placeholder="Caută după titlu sau număr"
-              />
+              <h2 id="reviews-title">Acte pe înțelesul tuturor</h2>
             </div>
+            <p class="note" id="coverage"></p>
+            <form id="filters" role="search" aria-label="Filtrează actele">
+              <label class="search"
+                >Caută în acte
+                <input id="query" type="search" placeholder="Titlu, număr sau cuvinte din rezumat" />
+              </label>
+              <label
+                >Rezumat<select id="status">
+                  <option value="">Toate rezumatele</option>
+                  <option value="reviewed">Analizate</option>
+                  <option value="auto">Automate</option>
+                </select></label
+              >
+              <label
+                >Pe cine privește<select id="persona">
+                  <option value="">Toate categoriile</option>
+                  <option value="employed">Salariați</option>
+                  <option value="employers">Angajatori</option>
+                  <option value="retired">Pensionari</option>
+                  <option value="parents">Părinți</option>
+                </select></label
+              >
+              <label
+                >Subiect<select id="topic">
+                  <option value="">Toate subiectele</option>
+                </select></label
+              >
+              <label
+                >Tip de act<select id="type">
+                  <option value="">Toate tipurile</option>
+                </select></label
+              >
+              <label>Publicat din<input type="date" id="from" /></label>
+              <label>Publicat până la<input type="date" id="to" /></label>
+              <button type="reset">Șterge filtrele</button>
+            </form>
             <p id="count" role="status"></p>
             <ol id="reviews"></ol>
             <button id="more" type="button" hidden>Arată mai multe acte</button>
